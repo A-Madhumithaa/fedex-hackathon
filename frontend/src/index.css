@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #050816;
+  --bg-surface: #0a1024;
+  --bg-raised: #0f1730;
+  --bg-hover: #16204a;
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(99, 102, 241, 0.35);
+  --accent-cyan: #22d3ee;
+  --accent-blue: #3b82f6;
+  --accent-indigo: #6366f1;
+  --accent-violet: #8b5cf6;
+  --accent-magenta: #d946ef;
+  --status-healthy: #22c55e;
+  --status-warning: #f59e0b;
+  --status-critical: #ef4444;
+  --status-info: #38bdf8;
+  --text-primary: #e6eaf5;
+  --text-secondary: #9aa6c7;
+  --text-muted: #64709a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.nexora-backdrop {
+  background:
+    radial-gradient(900px circle at 12% 8%, rgba(34, 211, 238, 0.08), transparent 45%),
+    radial-gradient(1000px circle at 88% 12%, rgba(99, 102, 241, 0.11), transparent 48%),
+    radial-gradient(800px circle at 50% 95%, rgba(139, 92, 246, 0.09), transparent 52%),
+    linear-gradient(180deg, #050816 0%, #070c1f 55%, #050816 100%);
+}
+
+.nexora-grid-overlay {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(15, 23, 48, 0.72) 0%, rgba(10, 16, 36, 0.84) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -12px rgba(2, 6, 23, 0.75);
+}
+
+.glass-card-hover {
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 16px 38px -12px rgba(2, 6, 23, 0.85),
+    0 0 22px -6px rgba(99, 102, 241, 0.25);
+}
+
+.gradient-border-input {
+  position: relative;
+  border-radius: 14px;
+  padding: 1.5px;
+  background: linear-gradient(120deg, #22d3ee, #6366f1, #d946ef, #22d3ee);
+  background-size: 280% 280%;
+  animation: gradientFlow 5s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.text-gradient-kpi {
+  background: linear-gradient(135deg, #e6eaf5 0%, #bae6fd 55%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(22, 32, 74, 0.55) 25%,
+    rgba(56, 78, 140, 0.35) 50%,
+    rgba(22, 32, 74, 0.55) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes flowDash {
+  to { stroke-dashoffset: -28; }
+}
+
+.edge-critical-animated {
+  stroke-dasharray: 7 5;
+  animation: flowDash 0.9s linear infinite;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 8, 22, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 112, 154, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.55);
+}
+
+/* React Flow theme overrides */
+.react-flow__controls button {
+  background: rgba(15, 23, 48, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  color: #e6eaf5 !important;
+}
+.react-flow__controls button:hover {
+  background: rgba(22, 32, 74, 0.98) !important;
+}
+.react-flow__minimap {
+  background: rgba(10, 16, 36, 0.9) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-radius: 10px !important;
+}
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body.density-compact .glass-card {
+  padding: 0.85rem;
+}
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
